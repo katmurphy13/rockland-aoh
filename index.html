@@ -31,7 +31,7 @@
 }
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-bottom:110px}
+body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-bottom:90px}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
 h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.08}
@@ -56,10 +56,10 @@ a{color:var(--green-500)}
 .lede{color:#dbe8df;max-width:52ch}
 .honor{border-top:1px solid rgba(198,160,70,.45);padding-top:16px;width:100%;display:grid;gap:16px}
 .honor b{display:block;color:var(--gold-soft);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
-.honor span{display:block;color:#fff;font-size:16px;font-weight:600}
+.honor span{display:block;color:#fff;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;margin-top:3px}
 .honor-main{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 .honor-main b{font-size:12.5px}
-.honor-main span{font-family:var(--display);font-weight:400;font-size:clamp(22px,6vw,30px);line-height:1.15;margin-top:3px}
+.honor-main span{font-size:clamp(20px,5vw,23px)}
 .honor-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;border-top:1px solid rgba(198,160,70,.25);padding-top:14px}
 .honor-rest div{flex:0 1 calc(50% - 8px)}
 
@@ -87,17 +87,11 @@ section{padding:34px 0 6px;scroll-margin-top:92px}
 .row .sub{color:var(--muted);font-size:14px;margin-top:2px}
 .row .sub b{color:var(--green-700)}
 .price{font-family:var(--display);font-size:24px;color:var(--green-900);font-variant-numeric:tabular-nums;line-height:1}
-.right{display:grid;justify-items:end;gap:8px}
-
-/* Mini journal page, 5 x 7.5 */
-.pg{width:40px;aspect-ratio:5/7.5;border-radius:3px;background:var(--c);border:1px solid rgba(10,42,31,.28);box-shadow:0 1px 0 rgba(0,0,0,.08),0 4px 10px rgba(10,42,31,.12);position:relative}
-.pg::after{content:"";position:absolute;inset:7px 6px;background:repeating-linear-gradient(rgba(10,42,31,.35) 0 2px,transparent 2px 6px);opacity:.45}
-.pg.cover{background:var(--green-700);border:1px solid var(--gold)}
-.pg.cover::after{background:none;border:1px solid rgba(236,223,180,.7);inset:4px}
+.right{display:flex;align-items:center;gap:12px}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--green-700);background:var(--card);color:var(--green-700);font-weight:700;border-radius:999px;padding:9px 16px;cursor:pointer;min-height:40px;text-decoration:none}
-.btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gold);color:var(--green-900);font-weight:700;border-radius:999px;padding:13px 22px;cursor:pointer;font-size:16px;min-height:48px;text-decoration:none;text-align:center}
+.btn{display:inline-flex;align-items:center;justify-content:center;border:1px solid var(--green-700);background:var(--card);color:var(--green-700);font-weight:700;font-size:14px;border-radius:999px;padding:5px 14px;cursor:pointer;min-height:32px;text-decoration:none}
+.btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gold);color:var(--green-900);font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px;min-height:38px;text-decoration:none;text-align:center;white-space:nowrap}
 .buy.off{background:#d9ddd6;color:#5f6b63;border-color:#d9ddd6;cursor:default;pointer-events:none}
 .sec-buy{display:flex;justify-content:flex-end;margin-top:12px}
 
@@ -114,9 +108,10 @@ section{padding:34px 0 6px;scroll-margin-top:92px}
 .fold-body{padding:14px 16px 16px;display:grid;gap:14px;border-top:1px solid var(--line)}
 .lvl-label{font-size:13.5px;font-weight:600;color:var(--green-900)}
 .chips{display:flex;flex-wrap:wrap;gap:8px}
-.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:9px 15px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:5px 12px;font-size:14.5px;font-weight:700;cursor:pointer;font-variant-numeric:tabular-nums}
 .chip.on{background:var(--green-700);border-color:var(--green-700);color:#fff}
-.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px;display:grid;gap:12px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:12px 14px;display:grid;gap:12px}
+.don-row{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px}
 
 .note{background:#e6efe4;border-radius:var(--r);padding:14px 16px;font-size:14.5px;color:var(--green-900)}
 .note b{display:block;margin-bottom:2px}
@@ -131,9 +126,9 @@ footer{color:var(--muted);font-size:13px;padding:26px 0 10px}
 footer p + p{margin-top:6px}
 
 /* Buy bar */
-.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--green-900);color:#fff;border-top:2px solid var(--gold);padding:12px 0 calc(12px + env(safe-area-inset-bottom,0px))}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--green-900);color:#fff;border-top:2px solid var(--gold);padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px))}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.bar b{font-family:var(--display);font-weight:400;font-size:22px;line-height:1.1}
+.bar b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}
 .bar small{display:block;color:#c5d6cb;font-size:13px}
 
 @media (min-width:640px){
@@ -143,8 +138,8 @@ footer p + p{margin-top:6px}
 }
 @media (max-width:420px){
   .row{grid-template-columns:auto 1fr;row-gap:10px}
-  .row.noicon{grid-template-columns:1fr}
-  .row .right{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between}
+  .row.noicon{padding:12px 12px 12px 14px;gap:10px}
+  .price{font-size:21px}
   .bar b{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
@@ -161,12 +156,12 @@ footer p + p{margin-top:6px}
         <img src="img/parade-63-web-360.webp" srcset="img/parade-63-web-360.webp 360w, img/parade-63-web-720.webp 720w" sizes="150px" width="150" height="186" alt="63rd Rockland County St. Patrick's Day Parade badge">
         <div>
           <div class="eyebrow">Rockland County AOH &amp; LAOH</div>
-          <h1><small>The</small> Emerald Ball</h1>
+          <h1>Emerald Ball</h1>
         </div>
       </div>
       <p class="when">Saturday, February 27, 2027
         <small>Pearl River Hilton, 500 Veterans Memorial Drive, Pearl River, NY</small></p>
-      <p class="lede">The night that opens St. Patrick's Day season in Rockland, and the main fundraiser for the 63rd Rockland County St. Patrick's Day Parade. Buy your seats, your journal ad, and your sponsorship here, all in one order.</p>
+      <p class="lede">The night that opens St. Patrick's Day season in Rockland, and the main fundraiser for the 63rd Rockland County St. Patrick's Day Parade. Purchase your Emerald Ball tickets, your journal ad, your sponsorships, and your Parade Day Breakfast tickets here, all in one place.</p>
       <div class="honor" aria-label="2027 honorees">
         <div class="honor-main">
           <div><b>Hibernian of the Year</b><span>Kathleen Murphy</span></div>
@@ -236,9 +231,9 @@ footer p + p{margin-top:6px}
   <section id="donate">
     <div class="sec-head"><h2>Donate</h2></div>
     <p class="sec-note">Can't make it this year? A donation of any size goes straight to the parade.</p>
-    <div class="panel">
+    <div class="panel don-row">
       <div class="chips" id="don-chips"></div>
-      <div class="sec-buy"><a class="btn-primary buy" data-buy href="#">Donate</a></div>
+      <a class="btn buy" data-buy href="#">Donate</a>
     </div>
   </section>
 
@@ -330,10 +325,10 @@ footer p + p{margin-top:6px}
       document.querySelector('[data-list="'+g+'"]').innerHTML = CATALOG[g].map(function(it){ return row(it); }).join("");
     });
     document.querySelector('[data-list="ads"]').innerHTML = CATALOG.ads.map(function(it){
-      return row(it, '<div class="pg" style="--c:'+it.c+'" aria-hidden="true"></div>');
+      return row(it);
     }).join("");
     document.querySelector('[data-list="covers"]').innerHTML = CATALOG.covers.map(function(it){
-      return row(it, '<div class="pg cover" aria-hidden="true"></div>');
+      return row(it);
     }).join("");
   }
   function renderSponsors(){
@@ -367,7 +362,12 @@ footer p + p{margin-top:6px}
     else if(b.hasAttribute("data-spview")){ spView = Number(b.getAttribute("data-spview")); renderSponsors(); }
   });
 
-  renderLists(); renderDonations(); renderSponsors(); wireBuy();
+  var jr = document.querySelector(".jump-row"), more = document.querySelector(".jump .more");
+  function arrow(){ more.classList.toggle("hide", jr.scrollLeft + jr.clientWidth >= jr.scrollWidth - 2); }
+  jr.addEventListener("scroll", arrow); window.addEventListener("resize", arrow);
+  window.addEventListener("load", arrow); if(document.fonts) document.fonts.ready.then(arrow);
+
+  renderLists(); renderDonations(); renderSponsors(); wireBuy(); arrow();
 })();
 </script>
 </body>
