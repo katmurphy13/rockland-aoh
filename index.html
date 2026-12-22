@@ -62,6 +62,12 @@ a{color:var(--green-500)}
 .honor-main span{font-size:clamp(20px,5vw,23px)}
 .honor-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;border-top:1px solid rgba(198,160,70,.25);padding-top:14px}
 .honor-rest div{flex:0 1 calc(50% - 8px)}
+.honor-group{border-top:1px solid rgba(198,160,70,.25);padding-top:14px}
+.honor-group h2{color:var(--gold-soft);font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
+.honor-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px}
+.honor-group li{flex:0 1 calc(50% - 8px)}
+.honor-group span{font-size:17px;margin-top:0}
+.honor-group small{display:block;color:#d5e3da;font-size:13px;line-height:1.3;margin-top:2px}
 
 /* Jump links */
 .jump{position:sticky;top:0;z-index:5;background:var(--green-900);border-bottom:2px solid var(--gold)}
@@ -135,6 +141,7 @@ footer p + p{margin-top:6px}
   .mast-frame{padding:30px 32px 30px}
   .mast-top img{width:150px}
   .honor-rest div{flex:0 1 calc(33.333% - 11px)}
+  .honor-group li{flex:0 1 calc(33.333% - 11px)}
 }
 @media (max-width:420px){
   .row{grid-template-columns:auto 1fr;row-gap:10px}
@@ -171,6 +178,33 @@ footer p + p{margin-top:6px}
           <div><b>Grand Marshal</b><span>Dennis Madigan</span></div>
           <div><b>Parade Commander</b><span>Patrick Gaynor</span></div>
           <div><b>Aide to the Grand Marshal, NYC</b><span>Patrick Reynolds</span></div>
+        </div>
+        <div class="honor-group">
+          <h2>Battalion Commanders</h2>
+          <ul>
+            <li><span>Christine Younghans</span><small>Rockland County LAOH</small></li>
+            <li><span>TBD</span><small>AOH Division 1</small></li>
+            <li><span>Sean Mannion</span><small>AOH Division 3</small></li>
+            <li><span>TBD</span><small>AOH Division 4</small></li>
+            <li><span>Michael Kubasek</span><small>AOH Division 5</small></li>
+          </ul>
+        </div>
+        <div class="honor-group">
+          <h2>Aides to the Grand Marshal</h2>
+          <ul>
+            <li><span>TBD</span><small>AOH Division 1</small></li>
+            <li><span>Brian Murphy</span><small>AOH Division 3</small></li>
+            <li><span>TBD</span><small>AOH Division 4</small></li>
+            <li><span>Timothy Horohoe</span><small>AOH Division 5</small></li>
+            <li><span>Ann McGovern</span><small>Rockland County LAOH</small></li>
+            <li><span>Laura Keller</span><small>LAOH Division 3</small></li>
+            <li><span>Michelle Kirby</span><small>LAOH Division 4</small></li>
+            <li><span>Mike Pelligrino</span><small>Rockland GAA</small></li>
+            <li><span>TBD</span><small>Rockland Irish American Cultural Center</small></li>
+            <li><span>Frank Armstrong</span><small>Rockland County Police Emerald Society</small></li>
+            <li><span>Paul Arico</span><small>Rockland County Shields</small></li>
+            <li><span>Mike McCune</span><small>Rockland County PBA</small></li>
+          </ul>
         </div>
       </div>
     </div>
