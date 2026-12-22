@@ -42,7 +42,7 @@ h3{font-family:var(--body);font-weight:700}
 p{margin:0}
 a{color:var(--green-500)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
-.wrap{max-width:1800px;margin:0 auto;padding:0 18px}
+.wrap{max-width:1800px;margin:0 auto;padding:0 28px}
 .hide{display:none !important}
 
 .preview-strip{background:var(--gold-soft);color:var(--green-900);font-size:13px;font-weight:600;text-align:center;padding:7px 16px}
@@ -74,6 +74,7 @@ a{color:var(--green-500)}
 .lead{display:grid;gap:12px;text-align:center;margin-top:16px !important}
 .lead small{display:block;color:var(--muted);font-size:14px}
 .lead span{display:block;font-weight:700;font-size:19px;line-height:1.25}
+.lead .gm span{font-size:26px}
 .rolls{display:grid;gap:22px;margin-top:22px}
 .rolls h3{font-size:16px;color:var(--green-700);padding-bottom:7px;border-bottom:2px solid var(--gold)}
 .roll li{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:6px 0;border-bottom:1px solid var(--line)}
@@ -83,15 +84,15 @@ a{color:var(--green-500)}
 /* Jump links */
 .jump{position:sticky;top:0;z-index:5;background:var(--green-900);border-bottom:2px solid var(--gold)}
 .jump .wrap{position:relative;padding:0}
-.jump-label{color:var(--gold-soft);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 18px 0}
-.jump-row{display:flex;gap:8px;overflow-x:auto;padding:8px 44px 11px 18px;scrollbar-width:none}
+.jump-label{color:var(--gold-soft);font-size:12.5px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:9px 28px 0}
+.jump-row{display:flex;gap:8px;overflow-x:auto;padding:8px 44px 11px 28px;scrollbar-width:none}
 .jump-row::-webkit-scrollbar{display:none}
 .jump a{flex:none;text-decoration:none;color:var(--green-900);font-weight:700;font-size:15.5px;background:#fff;border:2px solid var(--gold);border-radius:999px;padding:8px 15px}
 .jump .more{position:absolute;right:0;bottom:0;height:60px;width:54px;display:grid;place-items:center end;padding-right:10px;color:var(--gold);font-size:22px;font-weight:700;pointer-events:none;background:linear-gradient(90deg,rgba(10,42,31,0),var(--green-900) 55%)}
 
 /* Sections */
 section{padding:34px 0 6px;scroll-margin-top:92px}
-.sec-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
+.sec-head{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:6px}
 .sec-head h2{font-size:30px;color:var(--green-900)}
 .sec-note{color:var(--muted);font-size:15px;margin-bottom:14px;max-width:60ch}
 .tag{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--green-700);background:#e1ecdf;border-radius:999px;padding:4px 9px;white-space:nowrap}
@@ -179,6 +180,7 @@ footer p + p{margin-top:6px}
   .parade-top{padding:34px 0 40px}
   .parade-top h2{font-size:36px}
   .lead span{font-size:23px}
+  .lead .gm span{font-size:31px}
   .lead small{font-size:15px}
   .rolls{grid-template-columns:2fr 1fr;gap:clamp(32px,4vw,56px);margin-top:28px}
   .rolls > div:first-child .roll{columns:2;column-gap:clamp(32px,4vw,56px)}
@@ -199,6 +201,11 @@ footer p + p{margin-top:6px}
 }
 @media (min-width:1240px){
   [data-list="ads"]{grid-template-columns:repeat(4,1fr)}
+}
+@media (max-width:360px){
+  .wrap{padding:0 22px}
+  .jump-label,.jump-row{padding-left:22px}
+  .mast-frame{padding-left:14px;padding-right:14px}
 }
 @media (max-width:420px){
   .row{grid-template-columns:auto 1fr;row-gap:10px}
@@ -240,7 +247,7 @@ footer p + p{margin-top:6px}
   <div class="wrap">
     <h2>Parade Honorees</h2>
     <ul class="lead">
-      <li><small>Grand Marshal</small><span>Dennis Madigan</span></li>
+      <li class="gm"><small>Grand Marshal</small><span>Dennis Madigan</span></li>
       <li><small>Parade Commander</small><span>Patrick Gaynor</span></li>
       <li><small>Aide to the Grand Marshal, NYC</small><span>Patrick Reynolds</span></li>
     </ul>
