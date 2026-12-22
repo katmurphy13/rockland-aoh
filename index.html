@@ -11,8 +11,11 @@
 <link rel="icon" href="img/parade-63-web-360.webp" type="image/webp">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&family=Gloock&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
+/* The invitation's lettering. Uncial Antiqua's own t reads as a c, so the t comes from Eagle Lake. Licenses are in the fonts folder. */
+@font-face{font-family:"Ball";src:url(fonts/UncialAntiqua-Regular.ttf) format("truetype");font-display:swap}
+@font-face{font-family:"Ball";src:url(fonts/EagleLake-Regular.ttf) format("truetype");unicode-range:U+74;font-display:swap}
 :root{
   color-scheme: light;
   --green-900:#0a2a1f;
@@ -25,7 +28,7 @@
   --ink:#14221b;
   --muted:#56665d;
   --line:#d6ded5;
-  --display:"Gloock","Iowan Old Style","Palatino Linotype",Georgia,serif;
+  --display:"Ball","Figtree",system-ui,sans-serif;
   --body:"Figtree",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
   --r:14px;
 }
@@ -34,7 +37,8 @@ html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.5;padding-bottom:90px}
 img{max-width:100%;display:block}
 button{font:inherit;color:inherit}
-h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.08}
+h1,h2,h3{font-family:var(--display);font-weight:400;text-wrap:balance;margin:0;line-height:1.12}
+h3{font-family:var(--body);font-weight:700}
 p{margin:0}
 a{color:var(--green-500)}
 :focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
@@ -56,18 +60,13 @@ a{color:var(--green-500)}
 .lede{color:#dbe8df;max-width:52ch}
 .honor{border-top:1px solid rgba(198,160,70,.45);padding-top:16px;width:100%;display:grid;gap:16px}
 .honor b{display:block;color:var(--gold-soft);font-weight:600;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase}
-.honor span{display:block;color:#fff;font-family:var(--display);font-weight:400;font-size:20px;line-height:1.2;margin-top:3px}
+.honor span{display:block;color:#fff;font-weight:600;font-size:18px;line-height:1.25;margin-top:3px}
 .honor-main{display:grid;grid-template-columns:1fr 1fr;gap:10px 16px}
 .honor-main b{font-size:12.5px}
-.honor-main span{font-size:clamp(20px,5vw,23px)}
+.honor-main span{font-family:var(--display);font-weight:400;font-size:clamp(19px,5vw,24px)}
 .honor-rest{display:flex;flex-wrap:wrap;justify-content:center;gap:12px 16px;border-top:1px solid rgba(198,160,70,.25);padding-top:14px}
 .honor-rest div{flex:0 1 calc(50% - 8px)}
-.honor-group{border-top:1px solid rgba(198,160,70,.25);padding-top:14px}
-.honor-group h2{color:var(--gold-soft);font-family:var(--body);font-weight:600;font-size:12.5px;letter-spacing:.08em;text-transform:uppercase;margin-bottom:10px}
-.honor-group ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;justify-content:center;gap:10px 16px}
-.honor-group li{flex:0 1 calc(50% - 8px)}
-.honor-group span{font-size:17px;margin-top:0}
-.honor-group small{display:block;color:#d5e3da;font-size:13px;line-height:1.3;margin-top:2px}
+.honor-all{color:var(--gold-soft);font-size:15px;font-weight:600}
 
 /* Jump links */
 .jump{position:sticky;top:0;z-index:5;background:var(--green-900);border-bottom:2px solid var(--gold)}
@@ -92,7 +91,7 @@ section{padding:34px 0 6px;scroll-margin-top:92px}
 .row h3{font-family:var(--body);font-weight:700;font-size:17px;line-height:1.25}
 .row .sub{color:var(--muted);font-size:14px;margin-top:2px}
 .row .sub b{color:var(--green-700)}
-.price{font-family:var(--display);font-size:24px;color:var(--green-900);font-variant-numeric:tabular-nums;line-height:1}
+.price{font-weight:700;font-size:21px;color:var(--green-900);font-variant-numeric:tabular-nums;line-height:1}
 .right{display:flex;align-items:center;gap:12px}
 
 /* Buttons */
@@ -100,6 +99,14 @@ section{padding:34px 0 6px;scroll-margin-top:92px}
 .btn-primary{display:inline-flex;align-items:center;justify-content:center;border:0;background:var(--gold);color:var(--green-900);font-weight:700;border-radius:999px;padding:8px 18px;cursor:pointer;font-size:15px;min-height:38px;text-decoration:none;text-align:center;white-space:nowrap}
 .buy.off{background:#d9ddd6;color:#5f6b63;border-color:#d9ddd6;cursor:default;pointer-events:none}
 .sec-buy{display:flex;justify-content:flex-end;margin-top:12px}
+
+/* Honoree lists */
+.roll{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:16px}
+.roll + .roll{margin-top:12px}
+.roll h3{font-size:17px;color:var(--green-900);margin-bottom:12px}
+.roll ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px 16px}
+.roll span{display:block;font-weight:600;line-height:1.25}
+.roll small{display:block;color:var(--muted);font-size:14px;line-height:1.3;margin-top:2px}
 
 /* Sponsor fold */
 .rung{background:var(--card);display:grid;gap:10px}
@@ -134,20 +141,19 @@ footer p + p{margin-top:6px}
 /* Buy bar */
 .bar{position:fixed;left:0;right:0;bottom:0;z-index:10;background:var(--green-900);color:#fff;border-top:2px solid var(--gold);padding:9px 0 calc(9px + env(safe-area-inset-bottom,0px))}
 .bar .wrap{display:flex;align-items:center;justify-content:space-between;gap:14px}
-.bar b{font-family:var(--display);font-weight:400;font-size:19px;line-height:1.1}
+.bar b{font-weight:700;font-size:17px;line-height:1.2}
 .bar small{display:block;color:#c5d6cb;font-size:13px}
 
 @media (min-width:640px){
   .mast-frame{padding:30px 32px 30px}
   .mast-top img{width:150px}
   .honor-rest div{flex:0 1 calc(33.333% - 11px)}
-  .honor-group li{flex:0 1 calc(33.333% - 11px)}
+  .roll ul{grid-template-columns:1fr 1fr 1fr}
 }
 @media (max-width:420px){
   .row{grid-template-columns:auto 1fr;row-gap:10px}
   .row.noicon{padding:12px 12px 12px 14px;gap:10px}
-  .price{font-size:21px}
-  .bar b{font-size:19px}
+  .price{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
@@ -179,33 +185,7 @@ footer p + p{margin-top:6px}
           <div><b>Parade Commander</b><span>Patrick Gaynor</span></div>
           <div><b>Aide to the Grand Marshal, NYC</b><span>Patrick Reynolds</span></div>
         </div>
-        <div class="honor-group">
-          <h2>Battalion Commanders</h2>
-          <ul>
-            <li><span>Christine Younghans</span><small>Rockland County LAOH</small></li>
-            <li><span>TBD</span><small>AOH Division 1</small></li>
-            <li><span>Sean Mannion</span><small>AOH Division 3</small></li>
-            <li><span>TBD</span><small>AOH Division 4</small></li>
-            <li><span>Michael Kubasek</span><small>AOH Division 5</small></li>
-          </ul>
-        </div>
-        <div class="honor-group">
-          <h2>Aides to the Grand Marshal</h2>
-          <ul>
-            <li><span>TBD</span><small>AOH Division 1</small></li>
-            <li><span>Brian Murphy</span><small>AOH Division 3</small></li>
-            <li><span>TBD</span><small>AOH Division 4</small></li>
-            <li><span>Timothy Horohoe</span><small>AOH Division 5</small></li>
-            <li><span>Ann McGovern</span><small>Rockland County LAOH</small></li>
-            <li><span>Laura Keller</span><small>LAOH Division 3</small></li>
-            <li><span>Michelle Kirby</span><small>LAOH Division 4</small></li>
-            <li><span>Mike Pelligrino</span><small>Rockland GAA</small></li>
-            <li><span>TBD</span><small>Rockland Irish American Cultural Center</small></li>
-            <li><span>Frank Armstrong</span><small>Rockland County Police Emerald Society</small></li>
-            <li><span>Paul Arico</span><small>Rockland County Shields</small></li>
-            <li><span>Mike McCune</span><small>Rockland County PBA</small></li>
-          </ul>
-        </div>
+        <a class="honor-all" href="#honorees">See Every Parade Honoree</a>
       </div>
     </div>
   </div>
@@ -221,6 +201,7 @@ footer p + p{margin-top:6px}
       <a href="#sponsors">Sponsorships</a>
       <a href="#donate">Donate</a>
       <a href="#breakfast">Breakfast</a>
+      <a href="#honorees">Honorees</a>
     </div>
     <div class="more" aria-hidden="true">&rsaquo;</div>
   </div>
@@ -275,6 +256,37 @@ footer p + p{margin-top:6px}
     <div class="sec-head"><h2>Parade Day Breakfast</h2></div>
     <p class="sec-note">Breakfast at the Hilton, right after the Parade Day Mass.</p>
     <div class="list" data-list="breakfast"></div>
+  </section>
+
+  <section id="honorees">
+    <div class="sec-head"><h2>Parade Honorees</h2></div>
+    <div class="roll">
+      <h3>Aides to the Grand Marshal</h3>
+      <ul>
+        <li><span>TBD</span><small>AOH Division 1</small></li>
+        <li><span>Brian Murphy</span><small>AOH Division 3</small></li>
+        <li><span>TBD</span><small>AOH Division 4</small></li>
+        <li><span>Timothy Horohoe</span><small>AOH Division 5</small></li>
+        <li><span>Ann McGovern</span><small>Rockland County LAOH</small></li>
+        <li><span>Laura Keller</span><small>LAOH Division 3</small></li>
+        <li><span>Michelle Kirby</span><small>LAOH Division 4</small></li>
+        <li><span>Mike Pelligrino</span><small>Rockland GAA</small></li>
+        <li><span>TBD</span><small>Rockland Irish American Cultural Center</small></li>
+        <li><span>Frank Armstrong</span><small>Rockland County Police Emerald Society</small></li>
+        <li><span>Paul Arico</span><small>Rockland County Shields</small></li>
+        <li><span>Mike McCune</span><small>Rockland County PBA</small></li>
+      </ul>
+    </div>
+    <div class="roll">
+      <h3>Battalion Commanders</h3>
+      <ul>
+        <li><span>Christine Younghans</span><small>Rockland County LAOH</small></li>
+        <li><span>TBD</span><small>AOH Division 1</small></li>
+        <li><span>Sean Mannion</span><small>AOH Division 3</small></li>
+        <li><span>TBD</span><small>AOH Division 4</small></li>
+        <li><span>Michael Kubasek</span><small>AOH Division 5</small></li>
+      </ul>
+    </div>
   </section>
 
   <section id="tip">
